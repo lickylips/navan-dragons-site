@@ -23,6 +23,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "navan-dragons-media"
+    }
+  ],
   "vars": {
     "APP_URL": "https://navan-dragons-site.navan-dragons.workers.dev"
   }

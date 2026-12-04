@@ -60,8 +60,6 @@ Across her league appearances for the Navan Dragons (Seasons 2025 and 2026), Haz
 
   * **Singles (1B)** : 9
 
-_Note: These totals reflect official league play metrics recorded on the website and exclude standalone tournament totals like the Brian Walsh Cup._
-
 ### 📰 Career Highlights & News Mentions
 
 Hazel has quickly established herself as a reliable defensive asset and a clutch offensive player when called up.
@@ -118,8 +116,6 @@ When "The Boss" steps up to the plate, the numbers speak for themselves. Across 
   * **Singles (1B)** : 17
   * **Doubles (2B)** : 5
 
-_Note: These totals reflect official league play metrics recorded on the website and exclude standalone tournament totals like the Brian Walsh Cup._
-
 ### 📰 Career Highlights & News Mentions
 
 Whether she''s rallying the offense, maintaining discipline at the plate, or mysteriously winning prizes at events she didn''t attend, Bernie truly earns her nickname as "The Boss".
@@ -170,8 +166,6 @@ Across his league appearances for the Navan Dragons (Seasons 2025 and 2026), Dyl
   * **Triples (3B)** : 2
   * **Home Runs (HR)** : 1
 
-_Note: These totals reflect official league play metrics recorded on the website and exclude standalone tournament totals like the Brian Walsh Cup._
-
 ### 📰 Career Highlights & News Mentions
 
 Dylan has been frequently highlighted in the club''s match reports for his offensive reliability and strong debuts.
@@ -214,8 +208,6 @@ Consistently providing quality at-bats and steady defense, Michelle has compiled
   * **Singles (1B)** : 12
   * **Doubles (2B)** : 9
   * **Triples (3B)** : 2
-
-_Note: These totals reflect official league play metrics recorded on the website and exclude standalone tournament totals like the Brian Walsh Cup._
 
 ### 📰 Career Highlights & News Mentions
 
@@ -277,8 +269,6 @@ Seán has proven himself to be a highly consistent and impactful presence at the
 
   * **Singles (1B)** : 18
   * **Doubles (2B)** : 1
-
-_Note: These totals reflect official league play metrics recorded on the website and exclude standalone tournament totals like the Brian Walsh Cup._
 
 ### 📰 Career Highlights & News Mentions
 

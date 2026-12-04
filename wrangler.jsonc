@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "d3d7eb6c521162e73e62fd0f999e1eaa",
+  "name": "navan-dragons-site",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "navan-dragons-db",
+      "database_id": "1f710975-0998-4816-8ebd-17e0faf2c52b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_URL": "https://navan-dragons-site.navan-dragons.workers.dev"
+  }
+}

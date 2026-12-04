@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminDashboard from '../../components/AdminDashboard';
+import { clubConfig } from '../../lib/clubConfig';
+
+const user = Astro.locals.user;
+---
+
+<BaseLayout title={`Admin | ${clubConfig.club.name}`}>
+  <AdminDashboard client:load userEmail={user?.email || ''} />
+</BaseLayout>

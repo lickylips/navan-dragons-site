@@ -1,0 +1,58 @@
+{
+  "club": {
+    "name": "Navan Dragons Softball Club",
+    "shortName": "Navan Dragons",
+    "tagline": "Co-ed Slowpitch Softball in Meath & Leinster",
+    "domain": "navandragons.ie",
+    "contactEmail": "sean@navandragons.ie",
+    "logoPath": "/brand/logo.png",
+    "shopUrl": "https://www.shirtee.com/",
+    "shopLabel": "Club Shop"
+  },
+  "theme": {
+    "primary": "#0A5C36",
+    "accent": "#FFD700",
+    "dark": "#063B22",
+    "tint": "#FFF2A8",
+    "surfaceLight": "#FFFFFF",
+    "surfaceDark": "#121212"
+  },
+  "league": {
+    "name": "Softball Leinster",
+    "rulesPreset": "softball-leinster-coed",
+    "minStarters": 10,
+    "minMale": 5,
+    "minFemale": 5,
+    "maxConsecutiveSameGender": 2,
+    "lockBallSizeSplitOnSubs": true,
+    "lineupFormUrl": "https://form.jotform.com/261046690839364"
+  },
+  "teams": [
+    {
+      "slug": "navan-dragons-green",
+      "name": "Navan Dragons Green",
+      "division": "Softball Leinster Division 3",
+      "homeVenue": "Navan Racecourse",
+      "gameNight": "Monday"
+    },
+    {
+      "slug": "navan-dragons-gold",
+      "name": "Navan Dragons Gold",
+      "division": "Softball Leinster Division 1",
+      "homeVenue": "Blackwater Park",
+      "gameNight": "Wednesday / Thursday"
+    }
+  ],
+  "rsvp": {
+    "requireJoinCode": false
+  },
+  "adminAllowlistEmails": [
+    "sean@navandragons.ie",
+    "lickylips@gmail.com"
+  ],
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "whatsappInviteUrl": ""
+  }
+}

@@ -21,6 +21,7 @@
   },
   "league": {
     "name": "Softball Leinster",
+    "logoPath": "/brand/league-logo.png",
     "rulesPreset": "softball-leinster-coed",
     "minStarters": 10,
     "minMale": 5,

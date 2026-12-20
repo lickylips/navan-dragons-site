@@ -493,31 +493,38 @@ const buildUrl = (nextView: 'list' | 'calendar') => {
               Full Team Stats
             </a>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+          <div class="overflow-x-auto rounded-lg border border-neutral-200">
+            <table class="w-full text-sm text-left border-separate border-spacing-0">
               <thead>
-                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                  <th class="py-2">Player</th>
-                  <th class="py-2 text-right">G</th>
-                  <th class="py-2 text-right">AB</th>
-                  <th class="py-2 text-right">H</th>
-                  <th class="py-2 text-right">AVG</th>
-                  <th class="py-2 text-right">OBP</th>
+                <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                  <th class="sticky left-0 z-10 bg-neutral-100 border-b border-r border-neutral-200 py-2.5 px-3 whitespace-nowrap">
+                    Player
+                  </th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">G</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">H</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AVG</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">OBP</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-100">
+              <tbody>
                 {teamLeaders.map((p) => (
-                  <tr>
-                    <td class="py-2 font-medium">
+                  <tr class="group hover:bg-neutral-50">
+                    <td class="sticky left-0 z-10 bg-white group-hover:bg-neutral-50 border-b border-r border-neutral-200/80 py-2.5 px-3 font-medium whitespace-nowrap">
                       <a href={`/players/${p.player_slug}`} class="hover:underline">
                         {p.display_name}
                       </a>
                     </td>
-                    <td class="py-2 text-right">{p.games_played}</td>
-                    <td class="py-2 text-right">{p.ab}</td>
-                    <td class="py-2 text-right">{p.h}</td>
-                    <td class="py-2 text-right font-mono font-bold">{Number(p.avg).toFixed(3)}</td>
-                    <td class="py-2 text-right font-mono font-bold" style="color: var(--club-primary);">
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{p.games_played}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{p.ab}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{p.h}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums font-bold whitespace-nowrap">
+                      {Number(p.avg).toFixed(3)}
+                    </td>
+                    <td
+                      class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums font-bold whitespace-nowrap"
+                      style="color: var(--club-primary);"
+                    >
                       {Number(p.obp).toFixed(3)}
                     </td>
                   </tr>

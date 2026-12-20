@@ -285,46 +285,80 @@ const careerObp = careerAB + careerBB > 0 ? ((careerH + careerBB) / (careerAB + 
             </section>
           )}
 
-          <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-            <h2 class="club-heading text-2xl font-bold mb-4" style="color: var(--club-primary);">
-              Season Statistics
-            </h2>
+          <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 sm:p-6">
+            <div class="flex items-baseline justify-between gap-2 mb-4">
+              <h2 class="club-heading text-2xl font-bold" style="color: var(--club-primary);">
+                Season Statistics
+              </h2>
+              {seasonStats.length > 0 && (
+                <span class="sm:hidden text-[11px] font-medium text-neutral-400">
+                  Swipe to view all →
+                </span>
+              )}
+            </div>
             {seasonStats.length === 0 ? (
               <p class="text-sm text-neutral-500">No recorded match stats yet.</p>
             ) : (
-              <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left">
+              <div class="overflow-x-auto rounded-lg border border-neutral-200">
+                <table class="w-full text-sm text-left border-separate border-spacing-0">
                   <thead>
-                    <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                      <th class="py-2">Season</th>
-                      <th class="py-2">Team</th>
-                      <th class="py-2 text-right">G</th>
-                      <th class="py-2 text-right">Bench</th>
-                      <th class="py-2 text-right">AB</th>
-                      <th class="py-2 text-right">R</th>
-                      <th class="py-2 text-right">H</th>
-                      <th class="py-2 text-right">RBI</th>
-                      <th class="py-2 text-right">HR</th>
-                      <th class="py-2 text-right">BB</th>
-                      <th class="py-2 text-right">AVG</th>
-                      <th class="py-2 text-right">OBP</th>
+                    <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                      <th class="sticky left-0 z-10 bg-neutral-100 border-b border-r border-neutral-200 py-2.5 px-3 whitespace-nowrap">
+                        Season
+                      </th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Team</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">G</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">Bench</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AB</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">R</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">H</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">RBI</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">HR</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">BB</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AVG</th>
+                      <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">OBP</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-neutral-100">
+                  <tbody>
                     {seasonStats.map((s) => (
-                      <tr>
-                        <td class="py-2 font-semibold">{s.season_year ?? '-'}</td>
-                        <td class="py-2">{s.team_name}</td>
-                        <td class="py-2 text-right">{s.games_played}</td>
-                        <td class="py-2 text-right">{s.bench_starts}</td>
-                        <td class="py-2 text-right">{s.ab}</td>
-                        <td class="py-2 text-right">{s.r}</td>
-                        <td class="py-2 text-right">{s.h}</td>
-                        <td class="py-2 text-right">{s.rbi}</td>
-                        <td class="py-2 text-right">{s.hr}</td>
-                        <td class="py-2 text-right">{s.bb}</td>
-                        <td class="py-2 text-right font-mono font-bold">{Number(s.avg).toFixed(3)}</td>
-                        <td class="py-2 text-right font-mono font-bold" style="color: var(--club-primary);">
+                      <tr class="group hover:bg-neutral-50">
+                        <td class="sticky left-0 z-10 bg-white group-hover:bg-neutral-50 border-b border-r border-neutral-200/80 py-2.5 px-3 font-bold whitespace-nowrap">
+                          {s.season_year ?? '-'}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-neutral-700 whitespace-nowrap">
+                          {s.team_name}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.games_played}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-neutral-500">
+                          {s.bench_starts}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.ab}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.r}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.h}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.rbi}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.hr}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          {s.bb}
+                        </td>
+                        <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums font-bold whitespace-nowrap">
+                          {Number(s.avg).toFixed(3)}
+                        </td>
+                        <td
+                          class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums font-bold whitespace-nowrap"
+                          style="color: var(--club-primary);"
+                        >
                           {Number(s.obp).toFixed(3)}
                         </td>
                       </tr>
@@ -339,27 +373,124 @@ const careerObp = careerAB + careerBB > 0 ? ((careerH + careerBB) / (careerAB + 
 
       <!-- Games Played Log -->
       {player.hide_games !== 1 && gamesPlayed.length > 0 && (
-        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 sm:p-6">
           <h2 class="club-heading text-2xl font-bold mb-4" style="color: var(--club-primary);">
             Games Played ({gamesPlayed.length})
           </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+
+          {/* Mobile Card Layout */}
+          <div class="md:hidden space-y-3">
+            {gamesPlayed.map((g) => {
+              const hasScore = g.runs_for !== null && g.runs_against !== null;
+              const resultLabel = hasScore
+                ? g.runs_for! > g.runs_against!
+                  ? `W ${g.runs_for}-${g.runs_against}`
+                  : g.runs_for! < g.runs_against!
+                    ? `L ${g.runs_for}-${g.runs_against}`
+                    : `T ${g.runs_for}-${g.runs_against}`
+                : '-';
+              const isWin = hasScore && g.runs_for! > g.runs_against!;
+              return (
+                <div class="rounded-lg border border-neutral-200 p-3.5 space-y-3 bg-white">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <a
+                        href={`/fixtures/${g.event_slug}`}
+                        class="font-semibold text-sm text-neutral-900 hover:underline leading-snug block"
+                      >
+                        {g.title}
+                      </a>
+                      <div class="flex items-center gap-2 mt-1 text-xs text-neutral-500">
+                        <span>{g.start_time.slice(0, 10)}</span>
+                        {g.position && (
+                          <>
+                            <span>·</span>
+                            <span class="px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-700 font-semibold">
+                              {g.position}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    {hasScore ? (
+                      <span
+                        class={`shrink-0 px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap ${
+                          isWin ? 'bg-emerald-100 text-emerald-900' : 'bg-neutral-100 text-neutral-700'
+                        }`}
+                      >
+                        {resultLabel}
+                      </span>
+                    ) : (
+                      <span class="shrink-0 text-xs text-neutral-400">-</span>
+                    )}
+                  </div>
+
+                  <div class="grid grid-cols-5 gap-1.5 rounded-md bg-neutral-50 border border-neutral-100 py-2 px-1 text-center">
+                    <div>
+                      <div class="text-[10px] uppercase font-bold text-neutral-400">H-AB</div>
+                      <div class="text-xs font-mono font-bold text-neutral-900 tabular-nums whitespace-nowrap">
+                        {g.h}-{g.ab}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase font-bold text-neutral-400">R</div>
+                      <div class="text-xs font-mono font-semibold text-neutral-800 tabular-nums">{g.r}</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase font-bold text-neutral-400">RBI</div>
+                      <div class="text-xs font-mono font-semibold text-neutral-800 tabular-nums">{g.rbi}</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase font-bold text-neutral-400">HR</div>
+                      <div class="text-xs font-mono font-semibold text-neutral-800 tabular-nums">{g.hr}</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase font-bold text-neutral-400">BB</div>
+                      <div class="text-xs font-mono font-semibold text-neutral-800 tabular-nums">{g.bb}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-end gap-2.5 text-xs font-semibold pt-0.5">
+                    <a
+                      href={`/fixtures/${g.event_slug}`}
+                      class="underline"
+                      style="color: var(--club-primary);"
+                    >
+                      Box Score
+                    </a>
+                    {g.report_slug && (
+                      <a
+                        href={`/reports/${g.report_slug}`}
+                        class="px-2.5 py-1 rounded text-neutral-900 hover:opacity-90"
+                        style="background-color: var(--club-tint);"
+                      >
+                        Write-Up
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Table Layout */}
+          <div class="hidden md:block overflow-x-auto rounded-lg border border-neutral-200">
+            <table class="w-full text-sm text-left border-separate border-spacing-0">
               <thead>
-                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                  <th class="py-2">Date</th>
-                  <th class="py-2">Fixture</th>
-                  <th class="py-2">Result</th>
-                  <th class="py-2">Pos</th>
-                  <th class="py-2 text-right">H-AB</th>
-                  <th class="py-2 text-right">R</th>
-                  <th class="py-2 text-right">RBI</th>
-                  <th class="py-2 text-right">HR</th>
-                  <th class="py-2 text-right">BB</th>
-                  <th class="py-2 text-right">Links</th>
+                <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Date</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 min-w-[180px]">Fixture</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Result</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Pos</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">H-AB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">R</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">RBI</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">HR</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">BB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">Links</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-100">
+              <tbody>
                 {gamesPlayed.map((g) => {
                   const hasScore = g.runs_for !== null && g.runs_against !== null;
                   const resultLabel = hasScore
@@ -372,13 +503,15 @@ const careerObp = careerAB + careerBB > 0 ? ((careerH + careerBB) / (careerAB + 
                   const isWin = hasScore && g.runs_for! > g.runs_against!;
                   return (
                     <tr class="hover:bg-neutral-50">
-                      <td class="py-2 text-xs text-neutral-500 whitespace-nowrap">{g.start_time.slice(0, 10)}</td>
-                      <td class="py-2 font-semibold">
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-xs text-neutral-500 whitespace-nowrap tabular-nums">
+                        {g.start_time.slice(0, 10)}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 font-semibold">
                         <a href={`/fixtures/${g.event_slug}`} class="hover:underline">
                           {g.title}
                         </a>
                       </td>
-                      <td class="py-2 whitespace-nowrap">
+                      <td class="border-b border-neutral-100 py-2.5 px-3 whitespace-nowrap">
                         {hasScore ? (
                           <span
                             class={`px-2 py-0.5 rounded text-xs font-bold ${
@@ -391,25 +524,39 @@ const careerObp = careerAB + careerBB > 0 ? ((careerH + careerBB) / (careerAB + 
                           <span class="text-xs text-neutral-400">-</span>
                         )}
                       </td>
-                      <td class="py-2 text-xs text-neutral-600">{g.position || '-'}</td>
-                      <td class="py-2 text-right font-mono">{g.h}-{g.ab}</td>
-                      <td class="py-2 text-right font-mono">{g.r}</td>
-                      <td class="py-2 text-right font-mono">{g.rbi}</td>
-                      <td class="py-2 text-right font-mono">{g.hr}</td>
-                      <td class="py-2 text-right font-mono">{g.bb}</td>
-                      <td class="py-2 text-right whitespace-nowrap space-x-2 text-xs font-semibold">
-                        <a href={`/fixtures/${g.event_slug}`} class="underline" style="color: var(--club-primary);">
-                          Box Score
-                        </a>
-                        {g.report_slug && (
-                          <a
-                            href={`/reports/${g.report_slug}`}
-                            class="px-2 py-0.5 rounded text-neutral-900 hover:opacity-90"
-                            style="background-color: var(--club-tint);"
-                          >
-                            Write-Up
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-xs text-neutral-600 whitespace-nowrap">
+                        {g.position || '-'}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap font-semibold">
+                        {g.h}-{g.ab}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        {g.r}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        {g.rbi}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        {g.hr}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        {g.bb}
+                      </td>
+                      <td class="border-b border-neutral-100 py-2.5 px-3 text-right whitespace-nowrap text-xs font-semibold">
+                        <div class="inline-flex items-center justify-end gap-2">
+                          <a href={`/fixtures/${g.event_slug}`} class="underline" style="color: var(--club-primary);">
+                            Box Score
                           </a>
-                        )}
+                          {g.report_slug && (
+                            <a
+                              href={`/reports/${g.report_slug}`}
+                              class="px-2 py-0.5 rounded text-neutral-900 hover:opacity-90"
+                              style="background-color: var(--club-tint);"
+                            >
+                              Write-Up
+                            </a>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );

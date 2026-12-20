@@ -496,32 +496,39 @@ for (const g of headToHead) {
       )}
 
       {boxScores.length > 0 && (
-        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-          <h2 class="club-heading text-2xl font-bold mb-4" style="color: var(--club-primary);">
-            Batting Box Score{event.team_name ? ` · ${event.team_name}` : ''}
-          </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 sm:p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-4">
+            <h2 class="club-heading text-2xl font-bold" style="color: var(--club-primary);">
+              Batting Box Score{event.team_name ? ` · ${event.team_name}` : ''}
+            </h2>
+            <span class="sm:hidden text-[11px] font-medium text-neutral-400 shrink-0">
+              Swipe to view all →
+            </span>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-neutral-200">
+            <table class="w-full text-sm text-left border-separate border-spacing-0">
               <thead>
-                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                  <th class="py-2">Player</th>
-                  <th class="py-2">Pos</th>
-                  <th class="py-2 text-right">AB</th>
-                  <th class="py-2 text-right">R</th>
-                  <th class="py-2 text-right">H</th>
-                  {hasHitBreakdown && <th class="py-2 text-right">1B</th>}
-                  {hasHitBreakdown && <th class="py-2 text-right">2B</th>}
-                  {hasHitBreakdown && <th class="py-2 text-right">3B</th>}
-                  <th class="py-2 text-right">HR</th>
-                  <th class="py-2 text-right">RBI</th>
-                  <th class="py-2 text-right">BB</th>
-                  <th class="py-2 text-right">K</th>
+                <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                  <th class="sticky left-0 z-10 bg-neutral-100 border-b border-r border-neutral-200 py-2.5 px-3 whitespace-nowrap">
+                    Player
+                  </th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Pos</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">R</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">H</th>
+                  {hasHitBreakdown && <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">1B</th>}
+                  {hasHitBreakdown && <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">2B</th>}
+                  {hasHitBreakdown && <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">3B</th>}
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">HR</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">RBI</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">BB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">K</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-100">
+              <tbody>
                 {boxScores.map((b) => (
-                  <tr>
-                    <td class="py-2 font-medium">
+                  <tr class="group hover:bg-neutral-50">
+                    <td class="sticky left-0 z-10 bg-white group-hover:bg-neutral-50 border-b border-r border-neutral-200/80 py-2.5 px-3 font-medium whitespace-nowrap">
                       <a href={`/players/${b.player_slug}`} class="hover:underline">
                         {b.player_name}
                       </a>
@@ -531,33 +538,36 @@ for (const g of headToHead) {
                         </span>
                       )}
                     </td>
-                    <td class="py-2 text-neutral-600">{b.position || '-'}</td>
-                    <td class="py-2 text-right">{b.ab}</td>
-                    <td class="py-2 text-right">{b.r}</td>
-                    <td class="py-2 text-right font-bold">{b.h}</td>
-                    {hasHitBreakdown && <td class="py-2 text-right">{b.singles || 0}</td>}
-                    {hasHitBreakdown && <td class="py-2 text-right">{b.doubles || 0}</td>}
-                    {hasHitBreakdown && <td class="py-2 text-right">{b.triples || 0}</td>}
-                    <td class="py-2 text-right">{b.hr}</td>
-                    <td class="py-2 text-right">{b.rbi}</td>
-                    <td class="py-2 text-right">{b.bb}</td>
-                    <td class="py-2 text-right">{b.k}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-neutral-600 whitespace-nowrap">{b.position || '-'}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.ab}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.r}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap font-bold">{b.h}</td>
+                    {hasHitBreakdown && <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.singles || 0}</td>}
+                    {hasHitBreakdown && <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.doubles || 0}</td>}
+                    {hasHitBreakdown && <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.triples || 0}</td>}
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.hr}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.rbi}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.bb}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{b.k}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr class="border-t-2 border-neutral-300 bg-neutral-50 font-bold">
-                  <td colspan="2" class="py-2">Totals</td>
-                  <td class="py-2 text-right">{boxTotals.ab}</td>
-                  <td class="py-2 text-right">{boxTotals.r}</td>
-                  <td class="py-2 text-right">{boxTotals.h}</td>
-                  {hasHitBreakdown && <td class="py-2 text-right">{boxTotals.singles}</td>}
-                  {hasHitBreakdown && <td class="py-2 text-right">{boxTotals.doubles}</td>}
-                  {hasHitBreakdown && <td class="py-2 text-right">{boxTotals.triples}</td>}
-                  <td class="py-2 text-right">{boxTotals.hr}</td>
-                  <td class="py-2 text-right">{boxTotals.rbi}</td>
-                  <td class="py-2 text-right">{boxTotals.bb}</td>
-                  <td class="py-2 text-right">{boxTotals.k}</td>
+                <tr class="font-bold">
+                  <td class="sticky left-0 z-10 bg-neutral-100 border-t-2 border-r border-neutral-300 py-2.5 px-3 whitespace-nowrap">
+                    Totals
+                  </td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3"></td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.ab}</td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.r}</td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.h}</td>
+                  {hasHitBreakdown && <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.singles}</td>}
+                  {hasHitBreakdown && <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.doubles}</td>}
+                  {hasHitBreakdown && <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.triples}</td>}
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.hr}</td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.rbi}</td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.bb}</td>
+                  <td class="bg-neutral-50 border-t-2 border-neutral-300 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{boxTotals.k}</td>
                 </tr>
               </tfoot>
             </table>
@@ -566,42 +576,51 @@ for (const g of headToHead) {
       )}
 
       {opponentBoxScore && (
-        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-          <h2 class="club-heading text-2xl font-bold mb-4" style="color: var(--club-primary);">
-            Opposing Team Totals{event.opponent_name ? ` · ${event.opponent_name}` : ''}
-          </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 sm:p-6">
+          <div class="flex items-baseline justify-between gap-2 mb-4">
+            <h2 class="club-heading text-2xl font-bold" style="color: var(--club-primary);">
+              Opposing Team Totals{event.opponent_name ? ` · ${event.opponent_name}` : ''}
+            </h2>
+            <span class="sm:hidden text-[11px] font-medium text-neutral-400 shrink-0">
+              Swipe to view all →
+            </span>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-neutral-200">
+            <table class="w-full text-sm text-left border-separate border-spacing-0">
               <thead>
-                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                  <th class="py-2">Team</th>
-                  <th class="py-2 text-right">AB</th>
-                  <th class="py-2 text-right">R</th>
-                  <th class="py-2 text-right">H</th>
-                  <th class="py-2 text-right">1B</th>
-                  <th class="py-2 text-right">2B</th>
-                  <th class="py-2 text-right">3B</th>
-                  <th class="py-2 text-right">HR</th>
-                  <th class="py-2 text-right">RBI</th>
-                  <th class="py-2 text-right">BB</th>
-                  <th class="py-2 text-right">K</th>
-                  <th class="py-2 text-right">AVG</th>
+                <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                  <th class="sticky left-0 z-10 bg-neutral-100 border-b border-r border-neutral-200 py-2.5 px-3 whitespace-nowrap">
+                    Team
+                  </th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">R</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">H</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">1B</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">2B</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">3B</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">HR</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">RBI</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">BB</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">K</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">AVG</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="font-bold">
-                  <td class="py-2">{event.opponent_name || 'Opponent'}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.ab}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.r}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.h}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.singles}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.doubles}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.triples}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.hr}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.rbi}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.bb}</td>
-                  <td class="py-2 text-right">{opponentBoxScore.k}</td>
-                  <td class="py-2 text-right">
+                  <td class="sticky left-0 z-10 bg-white border-r border-neutral-200/80 py-2.5 px-3 whitespace-nowrap">
+                    {event.opponent_name || 'Opponent'}
+                  </td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.ab}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.r}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.h}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.singles}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.doubles}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.triples}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.hr}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.rbi}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.bb}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{opponentBoxScore.k}</td>
+                  <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                     {opponentBoxScore.ab > 0 ? (opponentBoxScore.h / opponentBoxScore.ab).toFixed(3) : '.000'}
                   </td>
                 </tr>
@@ -612,31 +631,31 @@ for (const g of headToHead) {
       )}
 
       {pitchers.length > 0 && (
-        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+        <section class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 sm:p-6">
           <h2 class="club-heading text-2xl font-bold mb-4" style="color: var(--club-primary);">
             Pitching
           </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
+          <div class="overflow-x-auto rounded-lg border border-neutral-200">
+            <table class="w-full text-sm text-left border-separate border-spacing-0">
               <thead>
-                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
-                  <th class="py-2">Pitcher</th>
-                  <th class="py-2 text-right">IP</th>
-                  <th class="py-2 text-right">K</th>
-                  <th class="py-2 text-right">BB</th>
+                <tr class="text-xs uppercase tracking-wide text-neutral-600">
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 whitespace-nowrap">Pitcher</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">IP</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">K</th>
+                  <th class="bg-neutral-100 border-b border-neutral-200 py-2.5 px-3 text-right whitespace-nowrap">BB</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-neutral-100">
+              <tbody>
                 {pitchers.map((p) => (
-                  <tr>
-                    <td class="py-2 font-medium">
+                  <tr class="hover:bg-neutral-50">
+                    <td class="border-b border-neutral-100 py-2.5 px-3 font-medium whitespace-nowrap">
                       <a href={`/players/${p.player_slug}`} class="hover:underline">
                         {p.player_name}
                       </a>
                     </td>
-                    <td class="py-2 text-right">{p.ip}</td>
-                    <td class="py-2 text-right">{p.p_k}</td>
-                    <td class="py-2 text-right">{p.p_bb}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{p.ip}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap font-bold">{p.p_k}</td>
+                    <td class="border-b border-neutral-100 py-2.5 px-3 text-right tabular-nums whitespace-nowrap">{p.p_bb}</td>
                   </tr>
                 ))}
               </tbody>

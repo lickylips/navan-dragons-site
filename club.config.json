@@ -44,6 +44,13 @@
       "division": "Softball Leinster Division 1",
       "homeVenue": "Blackwater Park",
       "gameNight": "Wednesday"
+    },
+    {
+      "slug": "navan-dragons-training",
+      "name": "Navan Dragons Training",
+      "division": "Club Training & Development",
+      "homeVenue": "Navan Racecourse",
+      "gameNight": "Training"
     }
   ],
   "rsvp": {

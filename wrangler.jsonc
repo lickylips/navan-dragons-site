@@ -3,6 +3,7 @@
   "account_id": "d3d7eb6c521162e73e62fd0f999e1eaa",
   "name": "navan-dragons-site",
   "main": "./dist/_worker.js/index.js",
+  "workers_dev": true,
   "compatibility_date": "2026-12-04",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
@@ -29,7 +30,22 @@
       "bucket_name": "navan-dragons-media"
     }
   ],
+  "send_email": [
+    {
+      "name": "SEND_EMAIL"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "navandragons.ie",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.navandragons.ie",
+      "custom_domain": true
+    }
+  ],
   "vars": {
-    "APP_URL": "https://navan-dragons-site.navan-dragons.workers.dev"
+    "APP_URL": "https://navandragons.ie"
   }
 }

@@ -13,7 +13,7 @@ The club site replaced the legacy paid WordPress + SportsPress + Titan Mail setu
 | **Domain Registration (`.ie`)** | Blacknight | `navandragons.ie` (DNS delegated to Cloudflare nameservers `alan.ns.cloudflare.com`, `carla.ns.cloudflare.com`) | Annual `.ie` renewal only |
 | **DNS & CDN / SSL** | Cloudflare (Navan Dragons account) | Zone `navandragons.ie` (`fb599b0b4650086d7d2c0fae7632e961`) | Free |
 | **Web App & API** | Cloudflare Workers | Worker `navan-dragons-site` (Astro 5 + React 19 + Tailwind v4), bound to `navandragons.ie` and `www.navandragons.ie` | Free tier |
-| **Database** | Cloudflare D1 (SQLite) | `navan-dragons-db` (`1f710975-0998-4816-8ebd-17e0faf2c52b`), migrations in `migrations/` (`0001` to `0014`) | Free tier |
+| **Database** | Cloudflare D1 (SQLite) | `navan-dragons-db` (`1f710975-0998-4816-8ebd-17e0faf2c52b`), migrations in `migrations/` (`0001` to `0015`) | Free tier |
 | **Media & Logos** | Cloudflare R2 | Bucket `navan-dragons-media` (team logos, player photos, match photos) | Free tier |
 | **Inbound Club Email** | Cloudflare Email Routing | Forwards `@navandragons.ie` addresses (`info@`, `sean@`, `safeguarding@`, catch-all) to committee Gmail accounts | Free |
 | **Outbound App Emails** | Resend (Ireland `eu-west-1`) | Verified subdomain `auth.navandragons.ie` (`noreply@auth.navandragons.ie`) for Magic Link logins, sign-up alerts, approvals, and security alerts | Free tier (3,000 emails/mo) |
@@ -98,8 +98,8 @@ Roles are managed directly in `/admin` -> **Roster & Access** on each player's r
 | Role | Access |
 | :--- | :--- |
 | **Public (Not signed in)** | Home, Fixtures & Reports, Teams, Stats, Players (public fields only), About, What is Softball, Join Us, Player Sign-Up (`/signup`). Cannot access `/rsvp`, `/profile`, `/scorekeeper`, `/captain`, or `/admin`. |
-| **Player** (`is_player_access = 1`) | Everything public + **Player RSVP** (`/rsvp`, locked to their own profile), **My Profile** (`/profile`), **Live Scorekeeper** (`/scorekeeper`), and **Help** (`/help`). |
-| **Co-Captain / Assistant Captain** (`is_co_captain = 1`) | Everything Player has + full **Captain Hub** (`/captain`: Lineup Builder, Softball Leinster rules engine, Training Check-In, Box Scores, and private **Contacts & NOK** tab). |
+| **Player** (`is_player_access = 1`) | Everything public + **Player RSVP** (`/rsvp`, locked to their own profile), **My Profile** (`/profile`, including YouTube Walk-Up Song + start time), **Live Scorekeeper** (`/scorekeeper`), and **Help** (`/help`). |
+| **Co-Captain / Assistant Captain** (`is_co_captain = 1`) | Everything Player has + full **Captain Hub** (`/captain`: Lineup Builder, Softball Leinster rules engine, **Lineup Walk-Up Soundboard**, Training Check-In, Box Scores, and private **Contacts & NOK** tab). |
 | **Captain** (`is_captain = 1`) | Same as Co-Captain (full Captain Hub + private Contacts & NOK). |
 | **Committee** (`committee_position` set) | Everything Captain has + **Admin Dashboard** (`/admin` for fixtures, teams, venues, box scores, reports, and non-sensitive player profile fields). Cannot change player emails or site access flags. |
 | **Admin** (`is_admin = 1` or in `adminAllowlistEmails`) | Full access including **Sign-Ups approval queue**, player email/access flags, and role management. |

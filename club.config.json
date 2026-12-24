@@ -9,7 +9,8 @@
     "contactEmail": "sean@navandragons.ie",
     "logoPath": "/brand/logo.png",
     "shopUrl": "",
-    "shopLabel": "Club Shop"
+    "shopLabel": "Club Shop",
+    "cloudflareWebAnalyticsToken": "fa7e725fbffe4d2892487ca795bad37a"
   },
   "theme": {
     "primary": "#0A5C36",
